@@ -1,0 +1,173 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ------------------------------------------------------------------ */
+/* Nikey design tokens — single source of truth for the whole store.   */
+/* near-black #0E0E0E · off-white #F7F7F3 · green #059669 ·             */
+/* muted #6B7280 · border #E5E5E0. Keep tailwind.config.ts in sync.     */
+/* ------------------------------------------------------------------ */
+:root {
+  --ink: #0E0E0E;
+  --paper: #F7F7F3;
+  --accent: #059669;
+  --accent-dark: #047857;
+  --muted: #6B7280;
+  --line: #E5E5E0;
+
+  /* Radii */
+  --radius-card: 12px;
+  --radius-image: 20px;
+  --radius-pill: 9999px;
+
+  /* Layout */
+  --container: 1280px;
+  --header-h: 72px;
+  --header-h-scrolled: 60px;
+
+  /* Type scale (fluid, clamped) */
+  --text-display: clamp(2.75rem, 6vw, 5.5rem);
+  --text-h2: clamp(1.75rem, 3vw, 2.75rem);
+  --text-h3: clamp(1.25rem, 2vw, 1.5rem);
+}
+
+html {
+  scroll-behavior: smooth;
+  /* Prevent horizontal scroll from wide children without masking real
+     layout bugs: page sections must fit the 1280px container. */
+  overflow-x: clip;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-archivo, Archivo), var(--font-khmer, "Kantumruy Pro"), system-ui, -apple-system, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  min-height: 100vh;
+}
+
+/* Khmer text: generous line-height, never letter-spaced. */
+[lang="km"],
+.khmer,
+:lang(km) {
+  font-family: var(--font-khmer, "Kantumruy Pro"), var(--font-archivo, Archivo), sans-serif;
+  line-height: 1.7;
+  letter-spacing: 0;
+}
+
+/* Fluid headings — pages may still use these tokens directly. */
+h1 { font-size: var(--text-display); line-height: 1.05; }
+h2 { font-size: var(--text-h2); line-height: 1.1; }
+h3 { font-size: var(--text-h3); line-height: 1.2; }
+
+/* Images never overflow their container. */
+img, video, svg { max-width: 100%; }
+img { height: auto; }
+
+/* ------------------------------------------------------------------ */
+/* Accessible focus: visible keyboard ring everywhere, using accent.   */
+/* ------------------------------------------------------------------ */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ------------------------------------------------------------------ */
+/* Component utilities — buttons 44–48px high, inputs 48px, cards 12px */
+/* radius, large images 20px radius, pill chips.                       */
+/* ------------------------------------------------------------------ */
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 h-12 min-h-[44px] px-6 rounded-full bg-ink text-white font-semibold text-[15px] leading-none transition hover:opacity-90 active:scale-[0.98] disabled:opacity-50 disabled:pointer-events-none select-none;
+  }
+  .btn-accent { @apply bg-accent text-white; }
+  .btn-accent:hover { background: var(--accent-dark); opacity: 1; }
+  .btn-outline { @apply bg-white text-ink border border-line; }
+  .btn-ghost { @apply bg-transparent text-ink hover:bg-black/5; }
+  .btn-sm { @apply h-11 px-4 text-sm; }
+  .btn-lg { @apply h-[48px] px-8 text-base; }
+
+  .card {
+    @apply bg-white rounded-xl border border-line overflow-hidden;
+    border-radius: var(--radius-card);
+  }
+
+  .input {
+    @apply w-full h-12 px-4 rounded-xl border border-line bg-white text-[15px] outline-none transition placeholder:text-muted focus:ring-2 focus:ring-accent focus:border-accent;
+  }
+  .input-sm { @apply h-11 px-3 text-sm; }
+  textarea.input { @apply h-auto min-h-[120px] py-3 leading-relaxed; }
+  select.input { @apply pr-10 cursor-pointer; }
+
+  .chip {
+    @apply inline-flex items-center gap-1 h-8 px-3 rounded-full border border-line bg-white text-sm font-medium whitespace-nowrap;
+  }
+  .chip-accent { @apply bg-accent text-white border-transparent; }
+
+  .img-lg { border-radius: var(--radius-image); }
+}
+
+/* ------------------------------------------------------------------ */
+/* Running showcase — all items run across the screen. One full loop   */
+/* takes 30 seconds, then repeats forever. Hover pauses the run.       */
+/* ------------------------------------------------------------------ */
+@keyframes nikey-run {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.nikey-run-track {
+  animation: nikey-run 30s linear infinite;
+  will-change: transform;
+}
+.nikey-run:hover .nikey-run-track {
+  animation-play-state: paused;
+}
+
+/* Hero panel run — the same keyframes, but one full loop takes 120s
+   inside the hero image panel. Hover pauses the run. */
+.nikey-hero-run-track {
+  animation: nikey-run 120s linear infinite;
+  will-change: transform;
+}
+.nikey-hero-run:hover .nikey-hero-run-track {
+  animation-play-state: paused;
+}
+
+/* ------------------------------------------------------------------ */
+/* Text truncation — product names/descriptions stay on their grid.    */
+/* ------------------------------------------------------------------ */
+@layer utilities {
+  .line-clamp-1 {
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .line-clamp-3 {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Motion: smooth scrolling and animation by default; honour the       */
+/* user's reduced-motion preference.                                   */
+/* ------------------------------------------------------------------ */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

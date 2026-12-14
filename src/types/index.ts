@@ -1,0 +1,2 @@
+export type ProductWithVariants = { id: string; slug: string; nameEn: string; nameKm: string; imageUrl: string | null; isFeatured: boolean; variants: { id: string; sku: string; size: string | null; color: string | null; priceCents: number; compareAtCents: number | null; stock: number }[]; reviews: { rating: number }[] };
+export type CartLine = { variantId: string; qty: number; productName: string; size: string | null; color: string | null; unitPriceCents: number; imageUrl: string | null };

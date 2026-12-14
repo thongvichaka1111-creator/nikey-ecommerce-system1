@@ -1,0 +1,2 @@
+import RegisterForm from "./RegisterForm";
+export default function RegisterPage({ searchParams }: { searchParams?: { next?: string } }) { return (<div className="py-16 max-w-md mx-auto"><h1 className="text-3xl font-black">Create account</h1><p className="text-muted mt-2">Shop faster, track orders and save your wishlist.</p><RegisterForm next={searchParams?.next} /><p className="mt-4 text-muted">Already have an account? <a href="/auth/login" className="text-accent font-semibold">Sign in</a></p></div>); }
